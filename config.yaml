@@ -1,0 +1,38 @@
+# 互联网医院意图路由器配置文件
+
+# 分类置信度阈值配置
+classification:
+  # 置信度阈值：低于此值时触发 LLM 辅助分类
+  # 默认值: 0.6
+  confidence_threshold: 0.6
+
+# 路由引擎配置
+routing:
+  # 置信度等级阈值
+  confidence_thresholds:
+    high: 0.8
+    medium: 0.5
+    low: 0.3
+
+# LLM 配置
+llm:
+  # 是否启用 LLM 辅助分类
+  enabled: true
+  # 当置信度低于此阈值时触发 LLM 辅助（覆盖上面的 confidence_threshold）
+  fallback_threshold: 0.6
+  # API 超时时间（秒）
+  timeout: 30
+
+# API 服务配置
+api:
+  # 服务端口
+  port: 5000
+  # 调试模式
+  debug: false
+
+# 模型版本信息
+model:
+  # 意图分类模型版本
+  intent_classifier_version: "1.0.0"
+  # 训练数据版本
+  dataset_version: "1.0.0"

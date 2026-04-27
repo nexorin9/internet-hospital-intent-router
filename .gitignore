@@ -1,0 +1,54 @@
+# Environment
+.env
+venv/
+.venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# Testing
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage/
+tests/test_output.log
+
+# Logs
+logs/
+*.log
+data/api_server.log
+data/pressure_test.log
+
+# Data (keep sample data, remove runtime)
+data/*.json
+!data/intent_dataset.json
+!data/routing_rules.json
+!data/sample_intents.json
+!data/mock_responses.json
+
+# Temporary
+*.tmp
+*.temp
+*.swp
+*.swo
+*~
+
+# Project specific
+score.json
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Next.js / Nuxt
+.next/
+.nuxt/

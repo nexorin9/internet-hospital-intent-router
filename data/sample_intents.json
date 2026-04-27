@@ -1,0 +1,82 @@
+{
+  "version": "1.0",
+  "description": "互联网医院意图分类示例数据 - CLI和API测试用",
+  "samples": [
+    {
+      "id": 1,
+      "text": "我想挂本周三的心内科专家号",
+      "expected_intent": "挂号",
+      "modality": "text",
+      "note": "直接表达挂号需求，包含时间和科室信息"
+    },
+    {
+      "id": 2,
+      "text": "这个药每天吃几次 有什么副作用",
+      "expected_intent": "咨询",
+      "modality": "text",
+      "note": "用药咨询，表达疑问语气"
+    },
+    {
+      "id": 3,
+      "text": "我想把明天的B超预约改到后天",
+      "expected_intent": "改预约",
+      "modality": "text",
+      "note": "变更现有预约，时间信息明确"
+    },
+    {
+      "id": 4,
+      "text": "帮我查一下上周做的血常规报告出来没有",
+      "expected_intent": "查报告",
+      "modality": "text",
+      "note": "查询报告，语气偏询问"
+    },
+    {
+      "id": 5,
+      "text": "护士态度太差了 等了两个小时没人理",
+      "expected_intent": "投诉",
+      "modality": "text",
+      "note": "投诉反馈，包含不满情绪词汇"
+    }
+  ],
+  "voice_samples": [
+    {
+      "id": 6,
+      "text": "我要预约肿瘤科王主任的号 下周一",
+      "expected_intent": "挂号",
+      "modality": "voice",
+      "note": "语音输入模拟 - 预约指定医生"
+    },
+    {
+      "id": 7,
+      "text": "上次开的降压药还能继续吃吗",
+      "expected_intent": "咨询",
+      "modality": "voice",
+      "note": "语音输入模拟 - 用药咨询"
+    }
+  ],
+  "image_samples": [
+    {
+      "id": 8,
+      "text": "[图片描述：检查报告截图] 帮我看看这个报告正常吗",
+      "expected_intent": "查报告",
+      "modality": "image",
+      "note": "图片输入模拟 - OCR识别后查询报告"
+    }
+  ],
+  "edge_cases": [
+    {
+      "id": 9,
+      "text": "你好",
+      "expected_intent": "其他",
+      "modality": "text",
+      "note": "边界测试 - 模糊输入"
+    },
+    {
+      "id": 10,
+      "text": "你们医院在哪里 几点开门",
+      "expected_intent": "其他",
+      "modality": "text",
+      "note": "边界测试 - 综合信息查询"
+    }
+  ]
+}

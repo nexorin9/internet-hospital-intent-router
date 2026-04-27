@@ -1,0 +1,151 @@
+{
+  "version": "1.0",
+  "description": "互联网医院意图路由规则配置",
+  "intents": {
+    "挂号": {
+      "service_nodes": [
+        {
+          "node_id": "registration",
+          "node_name": "挂号服务",
+          "description": "提供门诊挂号、专家预约、改退号服务",
+          "params": ["科室", "医生", "时段"],
+          "contact": "电话：12345 | 微信：gh_hospital",
+          "wait_time_estimate": "约5-15分钟",
+          "priority": 1
+        },
+        {
+          "node_id": "appointment_registration",
+          "node_name": "预约挂号",
+          "description": "提供线上预约挂号服务，支持当日预约和未来7天预约",
+          "params": ["科室", "医生", "日期", "时段"],
+          "contact": "APP：互联网医院 | 网站：www.example.com",
+          "wait_time_estimate": "视科室而定",
+          "priority": 2
+        }
+      ]
+    },
+    "咨询": {
+      "service_nodes": [
+        {
+          "node_id": "medical_consultation",
+          "node_name": "医学咨询",
+          "description": "提供药品用法、检查注意事项、病情疑问等咨询服务",
+          "params": ["科室", "问题类型"],
+          "contact": "电话：12345 | 在线咨询",
+          "wait_time_estimate": "约10-30分钟",
+          "priority": 1
+        },
+        {
+          "node_id": "medication_guide",
+          "node_name": "用药指导",
+          "description": "提供药物用法用量、副作用、相互作用等用药指导",
+          "params": ["药品名称", "用法"],
+          "contact": "药房热线：12345-2",
+          "wait_time_estimate": "约5-15分钟",
+          "priority": 2
+        }
+      ]
+    },
+    "改预约": {
+      "service_nodes": [
+        {
+          "node_id": "appointment_modify",
+          "node_name": "预约变更",
+          "description": "提供挂号预约、检查预约、住院预约的变更和取消服务",
+          "params": ["原预约类型", "变更内容"],
+          "contact": "电话：12345 | APP操作",
+          "wait_time_estimate": "约3-10分钟",
+          "priority": 1
+        },
+        {
+          "node_id": "appointment_cancel",
+          "node_name": "取消预约",
+          "description": "提供各类预约的取消服务，取消后退款原路返回",
+          "params": ["预约类型", "预约时间"],
+          "contact": "电话：12345 | APP操作",
+          "wait_time_estimate": "约2-5分钟",
+          "priority": 2
+        }
+      ]
+    },
+    "查报告": {
+      "service_nodes": [
+        {
+          "node_id": "report_query",
+          "node_name": "报告查询",
+          "description": "提供检验报告、影像报告、体检报告的查询和下载",
+          "params": ["报告类型", "时间范围"],
+          "contact": "APP/网站自助查询",
+          "wait_time_estimate": "即时",
+          "priority": 1
+        },
+        {
+          "node_id": "report_print",
+          "node_name": "报告打印",
+          "description": "提供报告打印服务，可选择自取或邮寄",
+          "params": ["报告类型", "取件方式"],
+          "contact": "自助机：各楼层 | 服务台",
+          "wait_time_estimate": "约5分钟",
+          "priority": 2
+        }
+      ]
+    },
+    "投诉": {
+      "service_nodes": [
+        {
+          "node_id": "complaint_reception",
+          "node_name": "投诉受理",
+          "description": "受理服务态度、收费问题、医疗质量等各类投诉",
+          "params": ["投诉类型", "涉及科室", "详情"],
+          "contact": "投诉热线：12345-9 | 意见箱：各楼层",
+          "wait_time_estimate": "受理后24小时内回复",
+          "priority": 1
+        },
+        {
+          "node_id": "patient_relations",
+          "node_name": "医患关系办",
+          "description": "协调处理医患纠纷，提供调解和解决方案",
+          "params": ["纠纷类型", "涉及人员"],
+          "contact": "地点：行政楼3楼 | 电话：12345-8",
+          "wait_time_estimate": "视情况而定",
+          "priority": 2
+        }
+      ]
+    },
+    "其他": {
+      "service_nodes": [
+        {
+          "node_id": "information_desk",
+          "node_name": "服务中心",
+          "description": "提供就医指南、科室介绍、费用查询等综合服务",
+          "params": ["查询类型"],
+          "contact": "电话：12345 | 导诊台",
+          "wait_time_estimate": "视查询内容",
+          "priority": 1
+        },
+        {
+          "node_id": "general_inquiry",
+          "node_name": "综合查询",
+          "description": "提供医院信息、交通指南、设施使用等查询服务",
+          "params": ["查询类型"],
+          "contact": "电话：12345",
+          "wait_time_estimate": "即时",
+          "priority": 2
+        }
+      ]
+    }
+  },
+  "confidence_thresholds": {
+    "high": 0.8,
+    "medium": 0.5,
+    "low": 0.3
+  },
+  "explanation_templates": {
+    "挂号": "根据您提到的「{keywords}」，系统判断您想要进行挂号操作",
+    "咨询": "根据您询问的「{keywords}」，系统将您转至医学咨询服务",
+    "改预约": "根据您表达的「{keywords}」，系统将您转至预约变更服务",
+    "查报告": "根据您查询的「{keywords}」，系统将您转至报告查询服务",
+    "投诉": "根据您反馈的「{keywords}」，系统将您转至投诉受理服务",
+    "其他": "根据您的描述「{keywords}」，系统将您转至综合服务中心"
+  }
+}

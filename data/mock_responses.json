@@ -1,0 +1,144 @@
+{
+  "version": "1.0",
+  "description": "多模态输入 mock 响应数据，用于语音识别和图片 OCR 的 mock 模式",
+  "voice_responses": {
+    "a1b2c3d4e5f6g7h8i9j0k1l2m3n4o5": {
+      "text": "我想挂号预约内科专家",
+      "confidence": 0.92
+    },
+    "b2c3d4e5f6g7h8i9j0k1l2m3n4o5p6": {
+      "text": "请问儿科门诊怎么挂号",
+      "confidence": 0.88
+    },
+    "c3d4e5f6g7h8i9j0k1l2m3n4o5p6q7": {
+      "text": "我要挂骨科专家号",
+      "confidence": 0.91
+    },
+    "d4e5f6g7h8i9j0k1l2m3n4o5p6q7r8": {
+      "text": "帮我挂一个明天的内分泌科",
+      "confidence": 0.89
+    },
+    "e5f6g7h8i9j0k1l2m3n4o5p6q7r8s9": {
+      "text": "妇科门诊在哪挂号",
+      "confidence": 0.87
+    },
+    "f6g7h8i9j0k1l2m3n4o5p6q7r8s9t0": {
+      "text": "请问这个药一天吃几次",
+      "confidence": 0.90
+    },
+    "g7h8i9j0k1l2m3n4o5p6q7r8s9t0u1": {
+      "text": "这个检查需要多少钱",
+      "confidence": 0.85
+    },
+    "h8i9j0k1l2m3n4o5p6q7r8s9t0u1v2": {
+      "text": "血糖高要注意什么",
+      "confidence": 0.88
+    },
+    "i9j0k1l2m3n4o5p6q7r8s9t0u1v2w3": {
+      "text": "孕妇能喝咖啡吗",
+      "confidence": 0.86
+    },
+    "j0k1l2m3n4o5p6q7r8s9t0u1v2w3x4": {
+      "text": "帮我改一下预约时间，改到后天",
+      "confidence": 0.93
+    },
+    "k1l2m3n4o5p6q7r8s9t0u1v2w3x4y5": {
+      "text": "明天没空，检查能改到周五吗",
+      "confidence": 0.91
+    },
+    "l2m3n4o5p6q7r8s9t0u1v2w3x4y5z6": {
+      "text": "想取消这次挂号重新约",
+      "confidence": 0.89
+    },
+    "m3n4o5p6q7r8s9t0u1v2w3x4y5z6a7": {
+      "text": "问一下我的报告出来了吗",
+      "confidence": 0.90
+    },
+    "n4o5p6q7r8s9t0u1v2w3x4y5z6a7b8": {
+      "text": "帮我查查血常规结果",
+      "confidence": 0.88
+    },
+    "o5p6q7r8s9t0u1v2w3x4y5z6a7b8c9": {
+      "text": "B超报告在哪取",
+      "confidence": 0.87
+    },
+    "p6q7r8s9t0u1v2w3x4y5z6a7b8c9d0": {
+      "text": "我要投诉医生，态度太差了",
+      "confidence": 0.94
+    },
+    "q7r8s9t0u1v2w3x4y5z6a7b8c9d0e1": {
+      "text": "等了很久都没人理",
+      "confidence": 0.85
+    },
+    "r8s9t0u1v2w3x4y5z6a7b8c9d0e1f2": {
+      "text": "收费有问题，要找你们领导",
+      "confidence": 0.92
+    },
+    "s9t0u1v2w3x4y5z6a7b8c9d0e1f2g3": {
+      "text": "问一下医院今天几点开门",
+      "confidence": 0.91
+    },
+    "t0u1v2w3x4y5z6a7b8c9d0e1f2g3h4": {
+      "text": "发热门诊怎么走",
+      "confidence": 0.89
+    }
+  },
+  "image_responses": {
+    "x1y2z3a4b5c6d7e8f9g0h1i2j3k4l5": {
+      "text": "图片显示一张挂号单，科室为消化内科，医生为张主任，日期为明天上午",
+      "confidence": 0.91
+    },
+    "y2z3a4b5c6d7e8f9g0h1i2j3k4l5m6": {
+      "text": "图片显示一条预约短信，包含挂号信息和预约时间",
+      "confidence": 0.88
+    },
+    "z3a4b5c6d7e8f9g0h1i2j3k4l5m6n7": {
+      "text": "图片显示一张药品说明书照片，询问用法用量",
+      "confidence": 0.89
+    },
+    "a4b5c6d7e8f9g0h1i2j3k4l5m6n7o8": {
+      "text": "图片显示一张检查报告单，询问各项指标含义",
+      "confidence": 0.87
+    },
+    "b5c6d7e8f9g0h1i2j3k4l5m6n7o8p9": {
+      "text": "图片显示一张预约确认单，需要修改时间为后天",
+      "confidence": 0.90
+    },
+    "c6d7e8f9g0h1i2j3k4l5m6n7o8p9q0": {
+      "text": "图片显示挂号信息截图，申请更换科室",
+      "confidence": 0.86
+    },
+    "d7e8f9g0h1i2j3k4l5m6n7o8p9q0r1": {
+      "text": "图片显示检查报告单照片，询问检查结果",
+      "confidence": 0.88
+    },
+    "e8f9g0h1i2j3k4l5m6n7o8p9q0r1s2": {
+      "text": "图片显示验血单照片，询问指标是否正常",
+      "confidence": 0.85
+    },
+    "f9g0h1i2j3k4l5m6n7o8p9q0r1s2t3": {
+      "text": "图片显示收费单据照片，标注了异常收费项",
+      "confidence": 0.92
+    },
+    "g0h1i2j3k4l5m6n7o8p9q0r1s2t3u4": {
+      "text": "图片显示药品照片，表示拿错了药",
+      "confidence": 0.91
+    },
+    "h1i2j3k4l5m6n7o8p9q0r1s2t3u4v5": {
+      "text": "图片显示医院平面图照片，询问科室位置",
+      "confidence": 0.84
+    },
+    "i2j3k4l5m6n7o8p9q0r1s2t3u4v5w6": {
+      "text": "图片显示科室指示牌照片，询问路线",
+      "confidence": 0.83
+    },
+    "default_voice": {
+      "text": "语音识别结果（mock模式）",
+      "confidence": 0.85
+    },
+    "default_image": {
+      "text": "图片内容描述（mock模式）",
+      "confidence": 0.80
+    }
+  }
+}

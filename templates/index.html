@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>互联网医院意图路由器</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+            background: #f0f2f5;
+            color: #333;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #1890ff 0%, #0050b3 100%);
+            color: white;
+            padding: 24px 32px;
+            border-radius: 8px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 12px rgba(24, 144, 255, 0.3);
+        }
+
+        header h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #262626;
+            margin-bottom: 16px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        /* Tab Navigation */
+        .tabs {
+            display: flex;
+            gap: 4px;
+            background: #fafafa;
+            padding: 4px;
+            border-radius: 6px;
+            margin-bottom: 16px;
+        }
+
+        .tab {
+            flex: 1;
+            padding: 10px 16px;
+            border: none;
+            background: transparent;
+            color: #666;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .tab:hover {
+            color: #1890ff;
+        }
+
+        .tab.active {
+            background: white;
+            color: #1890ff;
+            font-weight: 500;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Input Panels */
+        .input-panel {
+            display: none;
+        }
+
+        .input-panel.active {
+            display: block;
+        }
+
+        .text-input {
+            width: 100%;
+            min-height: 100px;
+            padding: 12px;
+            border: 1px solid #d9d9d9;
+            border-radius: 6px;
+            font-size: 14px;
+            resize: vertical;
+            transition: border-color 0.2s;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: #1890ff;
+            box-shadow: 0 0 0 2px rgba(24, 144, 255, 0.1);
+        }
+
+        .file-upload {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 32px;
+            border: 2px dashed #d9d9d9;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .file-upload:hover {
+            border-color: #1890ff;
+            background: #f6faff;
+        }
+
+        .file-upload input {
+            display: none;
+        }
+
+        .file-upload-icon {
+            font-size: 32px;
+            color: #1890ff;
+            margin-bottom: 8px;
+        }
+
+        .file-upload-text {
+            font-size: 14px;
+            color: #666;
+        }
+
+        .file-preview {
+            margin-top: 12px;
+            padding: 12px;
+            background: #fafafa;
+            border-radius: 6px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 12px 24px;
+            background: #1890ff;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 15px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s;
+            margin-top: 16px;
+        }
+
+        .submit-btn:hover {
+            background: #096dd9;
+        }
+
+        .submit-btn:disabled {
+            background: #d9d9d9;
+            cursor: not-allowed;
+        }
+
+        /* Result Display */
+        .result-section {
+            display: none;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        .result-empty {
+            text-align: center;
+            padding: 48px;
+            color: #999;
+        }
+
+        .result-empty-icon {
+            font-size: 48px;
+            margin-bottom: 12px;
+        }
+
+        /* Intent Display */
+        .intent-display {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .intent-tag {
+            display: inline-block;
+            padding: 6px 16px;
+            background: #e6f7ff;
+            color: #1890ff;
+            border-radius: 4px;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .confidence-badge {
+            font-size: 13px;
+            color: #666;
+        }
+
+        /* Confidence Bar */
+        .confidence-bar-container {
+            margin-bottom: 16px;
+        }
+
+        .confidence-bar-label {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-size: 13px;
+            color: #666;
+        }
+
+        .confidence-bar {
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .confidence-bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .confidence-high {
+            background: #52c41a;
+        }
+
+        .confidence-medium {
+            background: #faad14;
+        }
+
+        .confidence-low {
+            background: #ff4d4f;
+        }
+
+        /* Explanation Box */
+        .explanation-box {
+            background: #fafafa;
+            border-left: 3px solid #1890ff;
+            padding: 12px 16px;
+            border-radius: 0 6px 6px 0;
+            margin-bottom: 16px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .explanation-box .label {
+            color: #999;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        /* Service Node */
+        .service-node {
+            background: white;
+            border: 1px solid #e8e8e8;
+            border-radius: 6px;
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .service-node:hover {
+            border-color: #1890ff;
+            box-shadow: 0 2px 8px rgba(24, 144, 255, 0.15);
+        }
+
+        .service-node-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .service-node-icon {
+            width: 32px;
+            height: 32px;
+            background: #e6f7ff;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .service-node-name {
+            font-size: 15px;
+            font-weight: 500;
+            color: #262626;
+        }
+
+        .service-node-desc {
+            font-size: 13px;
+            color: #666;
+            margin-bottom: 8px;
+        }
+
+        .service-node-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 12px;
+            color: #999;
+        }
+
+        .service-node-meta span {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        /* History Panel */
+        .history-panel {
+            margin-top: 20px;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .history-title {
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+        }
+
+        .history-clear {
+            font-size: 12px;
+            color: #ff4d4f;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .history-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .history-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 10px 12px;
+            background: #fafafa;
+            border-radius: 6px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .history-item:hover {
+            background: #f0f0f0;
+        }
+
+        .history-modality {
+            width: 24px;
+            height: 24px;
+            background: #e6f7ff;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .history-content {
+            flex: 1;
+        }
+
+        .history-intent {
+            color: #1890ff;
+            font-weight: 500;
+        }
+
+        .history-time {
+            font-size: 11px;
+            color: #999;
+            margin-left: auto;
+        }
+
+        /* Loading State */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 32px;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            width: 32px;
+            height: 32px;
+            border: 3px solid #f0f0f0;
+            border-top-color: #1890ff;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin: 0 auto 12px;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Error Display */
+        .error-box {
+            background: #fff2f0;
+            border: 1px solid #ffccc7;
+            border-radius: 6px;
+            padding: 12px 16px;
+            color: #ff4d4f;
+            font-size: 14px;
+            margin-top: 16px;
+            display: none;
+        }
+
+        .error-box.show {
+            display: block;
+        }
+
+        /* Model Info */
+        .model-info {
+            font-size: 11px;
+            color: #999;
+            text-align: right;
+            margin-top: 8px;
+        }
+
+        /* Detail Modal */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.45);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal {
+            background: white;
+            border-radius: 8px;
+            padding: 24px;
+            width: 90%;
+            max-width: 400px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            font-size: 20px;
+            cursor: pointer;
+            color: #999;
+            border-radius: 4px;
+        }
+
+        .modal-close:hover {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .modal-body {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .modal-row {
+            display: flex;
+            padding: 8px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .modal-row:last-child {
+            border-bottom: none;
+        }
+
+        .modal-label {
+            width: 100px;
+            color: #999;
+        }
+
+        .modal-value {
+            flex: 1;
+            color: #333;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>互联网医院多模态意图路由器</h1>
+            <p>支持文字、语音、图片输入，自动识别患者意图并路由到对应服务节点</p>
+        </header>
+
+        <div class="card">
+            <div class="card-title">输入信息</div>
+
+            <div class="tabs">
+                <button class="tab active" data-tab="text">文字输入</button>
+                <button class="tab" data-tab="voice">语音上传</button>
+                <button class="tab" data-tab="image">图片上传</button>
+            </div>
+
+            <!-- Text Input Panel -->
+            <div class="input-panel active" id="panel-text">
+                <textarea class="text-input" id="text-input" placeholder="请输入您的问题，例如：我想预约心内科专家号"></textarea>
+            </div>
+
+            <!-- Voice Upload Panel -->
+            <div class="input-panel" id="panel-voice">
+                <label class="file-upload" id="voice-upload">
+                    <input type="file" id="voice-file" accept="audio/*">
+                    <div class="file-upload-icon">🎤</div>
+                    <div class="file-upload-text">点击上传语音文件</div>
+                    <div class="file-upload-text" style="font-size: 12px; color: #999;">支持 WAV, MP3, M4A 格式</div>
+                </label>
+                <div class="file-preview" id="voice-preview" style="display: none;"></div>
+            </div>
+
+            <!-- Image Upload Panel -->
+            <div class="input-panel" id="panel-image">
+                <label class="file-upload" id="image-upload">
+                    <input type="file" id="image-file" accept="image/*">
+                    <div class="file-upload-icon">📷</div>
+                    <div class="file-upload-text">点击上传图片</div>
+                    <div class="file-upload-text" style="font-size: 12px; color: #999;">支持 PNG, JPG, JPEG 格式</div>
+                </label>
+                <div class="file-preview" id="image-preview" style="display: none;"></div>
+            </div>
+
+            <button class="submit-btn" id="submit-btn">提交分析</button>
+
+            <div class="error-box" id="error-box"></div>
+        </div>
+
+        <!-- Loading -->
+        <div class="card loading" id="loading">
+            <div class="spinner"></div>
+            <div>正在分析...</div>
+        </div>
+
+        <!-- Result Section -->
+        <div class="card result-section" id="result-section">
+            <div class="card-title">分析结果</div>
+
+            <div class="intent-display">
+                <span class="intent-tag" id="intent-tag">-</span>
+                <span class="confidence-badge" id="confidence-badge">置信度: -</span>
+            </div>
+
+            <div class="confidence-bar-container">
+                <div class="confidence-bar-label">
+                    <span>置信度</span>
+                    <span id="confidence-percent">0%</span>
+                </div>
+                <div class="confidence-bar">
+                    <div class="confidence-bar-fill" id="confidence-fill" style="width: 0%;"></div>
+                </div>
+            </div>
+
+            <div class="explanation-box">
+                <div class="label">归因说明</div>
+                <div id="explanation-text">-</div>
+            </div>
+
+            <div class="card-title" style="margin-top: 16px;">服务节点 <span id="nodes-count" style="font-weight: normal; font-size: 12px; color: #999;"></span></div>
+            <div id="service-nodes-list"></div>
+
+            <div class="model-info" id="model-info"></div>
+        </div>
+
+        <!-- History Panel -->
+        <div class="card history-panel" id="history-panel" style="display: none;">
+            <div class="history-header">
+                <div class="history-title">历史记录</div>
+                <button class="history-clear" id="history-clear">清空</button>
+            </div>
+            <div class="history-list" id="history-list"></div>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div class="modal-overlay" id="modal-overlay">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-title">服务节点详情</div>
+                <button class="modal-close" id="modal-close">×</button>
+            </div>
+            <div class="modal-body" id="modal-body"></div>
+        </div>
+    </div>
+
+    <script>
+        // API Base URL
+        const API_BASE = window.location.origin;
+
+        // Modality icons mapping
+        const MODALITY_ICONS = {
+            text: '📝',
+            voice: '🎤',
+            image: '🖼️'
+        };
+
+        // Node icons mapping
+        const NODE_ICONS = {
+            registration: '🏥',
+            appointment_registration: '📅',
+            medical_consultation: '💬',
+            medication_guide: '💊',
+            appointment_modify: '✏️',
+            appointment_cancel: '❌',
+            report_query: '📋',
+            report_print: '🖨️',
+            complaint_reception: '📢',
+            patient_relations: '🤝',
+            information_desk: 'ℹ️',
+            general_inquiry: '🔍',
+            default: '🏥'
+        };
+
+        // Current state
+        let currentResult = null;
+        let history = [];
+
+        // DOM Elements
+        const tabs = document.querySelectorAll('.tab');
+        const inputPanels = document.querySelectorAll('.input-panel');
+        const textInput = document.getElementById('text-input');
+        const voiceFile = document.getElementById('voice-file');
+        const imageFile = document.getElementById('image-file');
+        const voiceUpload = document.getElementById('voice-upload');
+        const imageUpload = document.getElementById('image-upload');
+        const voicePreview = document.getElementById('voice-preview');
+        const imagePreview = document.getElementById('image-preview');
+        const submitBtn = document.getElementById('submit-btn');
+        const loading = document.getElementById('loading');
+        const errorBox = document.getElementById('error-box');
+        const resultSection = document.getElementById('result-section');
+        const intentTag = document.getElementById('intent-tag');
+        const confidenceBadge = document.getElementById('confidence-badge');
+        const confidencePercent = document.getElementById('confidence-percent');
+        const confidenceFill = document.getElementById('confidence-fill');
+        const explanationText = document.getElementById('explanation-text');
+        const modelInfo = document.getElementById('model-info');
+        const historyPanel = document.getElementById('history-panel');
+        const historyList = document.getElementById('history-list');
+        const historyClear = document.getElementById('history-clear');
+        const modalOverlay = document.getElementById('modal-overlay');
+        const modalClose = document.getElementById('modal-close');
+        const modalBody = document.getElementById('modal-body');
+
+        // Tab switching
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                inputPanels.forEach(p => p.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(`panel-${tab.dataset.tab}`).classList.add('active');
+            });
+        });
+
+        // File upload handlers
+        voiceFile.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                voicePreview.style.display = 'block';
+                voicePreview.textContent = `已选择: ${file.name}`;
+            }
+        });
+
+        imageFile.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (file) {
+                imagePreview.style.display = 'block';
+                imagePreview.textContent = `已选择: ${file.name}`;
+            }
+        });
+
+        // Submit handler
+        submitBtn.addEventListener('click', async () => {
+            const activeTab = document.querySelector('.tab.active').dataset.tab;
+            let payload = {};
+
+            if (activeTab === 'text') {
+                const text = textInput.value.trim();
+                if (!text) {
+                    showError('请输入问题内容');
+                    return;
+                }
+                payload = { text };
+            } else if (activeTab === 'voice') {
+                const file = voiceFile.files[0];
+                if (!file) {
+                    showError('请选择语音文件');
+                    return;
+                }
+                const base64 = await fileToBase64(file);
+                payload = { voice: base64, voice_filename: file.name };
+            } else if (activeTab === 'image') {
+                const file = imageFile.files[0];
+                if (!file) {
+                    showError('请选择图片文件');
+                    return;
+                }
+                const base64 = await fileToBase64(file);
+                payload = { image: base64, image_filename: file.name };
+            }
+
+            await submitClassification(payload, activeTab);
+        });
+
+        // Convert file to base64
+        function fileToBase64(file) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = () => resolve(reader.result.split(',')[1]);
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        // Submit classification request
+        async function submitClassification(payload, modality) {
+            hideError();
+            showLoading(true);
+
+            try {
+                const response = await fetch(`${API_BASE}/classify`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                const data = await response.json();
+
+                if (!data.success) {
+                    showError(data.error || '分析失败');
+                    return;
+                }
+
+                currentResult = data;
+                displayResult(data, modality);
+                addToHistory(data, modality);
+
+            } catch (error) {
+                showError('网络错误，请检查服务是否启动');
+            } finally {
+                showLoading(false);
+            }
+        }
+
+        // Display classification result
+        function displayResult(data, modality) {
+            const classification = data.classification;
+            const routing = data.routing;
+            const serviceNodes = routing.service_nodes || [routing.service_node];
+
+            // Intent tag
+            intentTag.textContent = classification.intent;
+
+            // Confidence
+            const confidence = classification.confidence;
+            confidenceBadge.textContent = `置信度: ${(confidence * 100).toFixed(1)}%`;
+            confidencePercent.textContent = `${(confidence * 100).toFixed(1)}%`;
+            confidenceFill.style.width = `${confidence * 100}%`;
+
+            // Confidence color
+            confidenceFill.className = 'confidence-bar-fill';
+            if (confidence >= 0.8) {
+                confidenceFill.classList.add('confidence-high');
+            } else if (confidence >= 0.5) {
+                confidenceFill.classList.add('confidence-medium');
+            } else {
+                confidenceFill.classList.add('confidence-low');
+            }
+
+            // Explanation
+            explanationText.textContent = routing.explanation;
+
+            // Service nodes list
+            const nodesCount = document.getElementById('nodes-count');
+            nodesCount.textContent = `(${serviceNodes.length} 个可用节点)`;
+
+            const serviceNodesList = document.getElementById('service-nodes-list');
+            serviceNodesList.innerHTML = serviceNodes.map((node, index) => {
+                const icon = NODE_ICONS[node.node_id] || NODE_ICONS.default;
+                const priorityLabel = index === 0 ? '（推荐）' : '';
+                return `
+                    <div class="service-node" data-node-index="${index}" data-node='${JSON.stringify(node).replace(/'/g, "&#39;")}'>
+                        <div class="service-node-header">
+                            <div class="service-node-icon">${icon}</div>
+                            <div class="service-node-name">${node.node_name} ${priorityLabel}</div>
+                        </div>
+                        <div class="service-node-desc">${node.description}</div>
+                        <div class="service-node-meta">
+                            <span>⏱ ${node.wait_time_estimate}</span>
+                            <span>📞 ${node.contact}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Add click handlers to service nodes
+            serviceNodesList.querySelectorAll('.service-node').forEach(el => {
+                el.addEventListener('click', () => {
+                    const node = JSON.parse(el.dataset.node.replace(/&#39;/g, "'"));
+                    showNodeModal(node, routing.params);
+                });
+            });
+
+            // Model info
+            modelInfo.textContent = `模型版本: v1.0.0 | LLM辅助: ${classification.llm_assisted ? '是' : '否'}`;
+
+            // Show result section
+            resultSection.classList.add('show');
+        }
+
+        // Show node detail modal
+        function showNodeModal(node, params) {
+            modalBody.innerHTML = `
+                <div class="modal-row">
+                    <div class="modal-label">节点ID</div>
+                    <div class="modal-value">${node.node_id}</div>
+                </div>
+                <div class="modal-row">
+                    <div class="modal-label">节点名称</div>
+                    <div class="modal-value">${node.node_name}</div>
+                </div>
+                <div class="modal-row">
+                    <div class="modal-label">功能描述</div>
+                    <div class="modal-value">${node.description}</div>
+                </div>
+                <div class="modal-row">
+                    <div class="modal-label">预计等待</div>
+                    <div class="modal-value">${node.wait_time_estimate}</div>
+                </div>
+                <div class="modal-row">
+                    <div class="modal-label">联系方式</div>
+                    <div class="modal-value">${node.contact}</div>
+                </div>
+                <div class="modal-row">
+                    <div class="modal-label">参数字段</div>
+                    <div class="modal-value">${node.params ? node.params.join(', ') : '无'}</div>
+                </div>
+            `;
+            modalOverlay.classList.add('show');
+        }
+
+        // Add to history
+        function addToHistory(data, modality) {
+            const item = {
+                time: new Date().toLocaleString('zh-CN'),
+                modality: modality,
+                intent: data.classification.intent,
+                confidence: data.classification.confidence,
+                text: data.input.original_text || `[${modality}]`
+            };
+
+            history.unshift(item);
+            if (history.length > 5) {
+                history.pop();
+            }
+
+            saveHistory();
+            renderHistory();
+        }
+
+        // Render history
+        function renderHistory() {
+            if (history.length === 0) {
+                historyPanel.style.display = 'none';
+                return;
+            }
+
+            historyPanel.style.display = 'block';
+            historyList.innerHTML = history.map((item, index) => `
+                <div class="history-item" data-index="${index}">
+                    <div class="history-modality">${MODALITY_ICONS[item.modality]}</div>
+                    <div class="history-content">
+                        <span class="history-intent">${item.intent}</span>
+                        <span style="color: #666; margin-left: 8px;">${(item.confidence * 100).toFixed(0)}%</span>
+                    </div>
+                    <div class="history-time">${item.time}</div>
+                </div>
+            `).join('');
+
+            // Add click handlers
+            document.querySelectorAll('.history-item').forEach(el => {
+                el.addEventListener('click', () => {
+                    const index = parseInt(el.dataset.index);
+                    const item = history[index];
+                    if (item.modality === 'text') {
+                        // Switch to text tab and fill input
+                        tabs.forEach(t => t.classList.remove('active'));
+                        inputPanels.forEach(p => p.classList.remove('active'));
+                        document.querySelector('[data-tab="text"]').classList.add('active');
+                        document.getElementById('panel-text').classList.add('active');
+                        textInput.value = item.text;
+                    }
+                });
+            });
+        }
+
+        // Save history to localStorage
+        function saveHistory() {
+            localStorage.setItem('intent_router_history', JSON.stringify(history));
+        }
+
+        // Load history from localStorage
+        function loadHistory() {
+            const saved = localStorage.getItem('intent_router_history');
+            if (saved) {
+                history = JSON.parse(saved);
+                renderHistory();
+            }
+        }
+
+        // Clear history
+        historyClear.addEventListener('click', () => {
+            history = [];
+            saveHistory();
+            renderHistory();
+        });
+
+        // Close modal
+        modalClose.addEventListener('click', () => {
+            modalOverlay.classList.remove('show');
+        });
+
+        modalOverlay.addEventListener('click', (e) => {
+            if (e.target === modalOverlay) {
+                modalOverlay.classList.remove('show');
+            }
+        });
+
+        // Loading state
+        function showLoading(show) {
+            loading.classList.toggle('show', show);
+            submitBtn.disabled = show;
+        }
+
+        // Error display
+        function showError(message) {
+            errorBox.textContent = message;
+            errorBox.classList.add('show');
+        }
+
+        function hideError() {
+            errorBox.classList.remove('show');
+        }
+
+        // Initialize
+        loadHistory();
+
+        // Check health on load
+        fetch(`${API_BASE}/health`)
+            .then(res => res.json())
+            .then(data => {
+                if (data.status !== 'healthy') {
+                    showError('服务状态: ' + data.status);
+                }
+            })
+            .catch(() => {
+                showError('无法连接到API服务，请确保服务已启动');
+            });
+    </script>
+</body>
+</html>
